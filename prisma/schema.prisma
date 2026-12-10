@@ -1,0 +1,178 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  ADMIN
+  DEMO
+}
+
+enum LeadSource {
+  FORM
+  CHAT
+}
+
+enum LeadPriority {
+  URGENT
+  NORMAL
+  LOW
+  SPAM
+}
+
+enum LeadStatus {
+  NEW
+  CONTACTED
+  BOOKED
+  CLOSED
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  passwordHash String
+  role         Role     @default(ADMIN)
+  createdAt    DateTime @default(now())
+}
+
+model Lead {
+  id            String       @id @default(cuid())
+  createdAt     DateTime     @default(now())
+  source        LeadSource   @default(FORM)
+  name          String
+  email         String?
+  phone         String?
+  service       String?
+  preferredTime String?
+  message       String       @default("")
+  locale        String       @default("en")
+  priority      LeadPriority @default(NORMAL)
+  status        LeadStatus   @default(NEW)
+  aiSummary     String       @default("")
+  aiReply       String       @default("")
+  aiStatus      String       @default("pending")
+  notifiedAt    DateTime?
+  // Where the visitor came from (utm_source or referrer site), for analytics.
+  trafficSource String       @default("direct")
+
+  conversation   Conversation? @relation(fields: [conversationId], references: [id], onDelete: SetNull)
+  conversationId String?       @unique
+
+  @@index([createdAt])
+  @@index([priority, status])
+}
+
+model KnowledgeDoc {
+  id         String           @id @default(cuid())
+  createdAt  DateTime         @default(now())
+  title      String
+  kind       String // faq | pdf | text | markdown
+  sizeBytes  Int              @default(0)
+  isBuiltIn  Boolean          @default(false)
+  uploadedBy String?
+  chunks     KnowledgeChunk[]
+}
+
+model KnowledgeChunk {
+  id       String       @id @default(cuid())
+  doc      KnowledgeDoc @relation(fields: [docId], references: [id], onDelete: Cascade)
+  docId    String
+  position Int
+  heading  String       @default("")
+  content  String
+
+  @@index([docId])
+}
+
+model Conversation {
+  id        String    @id @default(cuid())
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  locale    String    @default("en")
+  messages  Message[]
+  lead      Lead?
+}
+
+model Message {
+  id             String       @id @default(cuid())
+  createdAt      DateTime     @default(now())
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  conversationId String
+  role           String // user | assistant
+  content        String
+  sources        Json?
+  aiStatus       String       @default("ok")
+
+  @@index([conversationId, createdAt])
+}
+
+// ---------- Website content the clinic edits in the admin panel ----------
+// Every text exists in English and Spanish (the two site languages).
+
+model Service {
+  id         String   @id // short code used in links and requests, e.g. "whitening"
+  position   Int      @default(0)
+  active     Boolean  @default(true)
+  icon       String   @default("sparkles")
+  image      String // Unsplash photo id, e.g. "photo-1606811971618-4486d14f3f99"
+  nameEn     String
+  nameEs     String
+  textEn     String
+  textEs     String
+  priceEn    String
+  priceEs    String
+  durationEn String
+  durationEs String
+  updatedAt  DateTime @updatedAt
+}
+
+model PricingPlan {
+  id         String   @id @default(cuid())
+  position   Int      @default(0)
+  active     Boolean  @default(true)
+  featured   Boolean  @default(false)
+  price      String
+  nameEn     String
+  nameEs     String
+  unitEn     String
+  unitEs     String
+  featuresEn String[]
+  featuresEs String[]
+  ctaEn      String
+  ctaEs      String
+  badgeEn    String   @default("")
+  badgeEs    String   @default("")
+  updatedAt  DateTime @updatedAt
+}
+
+model Doctor {
+  id        String   @id @default(cuid())
+  position  Int      @default(0)
+  active    Boolean  @default(true)
+  name      String
+  roleEn    String
+  roleEs    String
+  years     Int
+  updatedAt DateTime @updatedAt
+}
+
+// ---------- Privacy-friendly analytics (no cookies) ----------
+// visitor = hash(ip + browser + day + secret): counts unique visitors per day without storing personal data.
+
+model AnalyticsEvent {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  name      String // page_view | chat_open
+  path      String   @default("/")
+  locale    String   @default("en")
+  source    String   @default("direct")
+  device    String   @default("desktop")
+  visitor   String
+
+  @@index([createdAt, name])
+}

@@ -1,0 +1,115 @@
+import type { Dictionary } from "./en";
+
+const es: Dictionary = {
+  meta: {
+    title: "Northvale Dental Studio | Odontología moderna en Springfield",
+    description:
+      "Atención dental moderna y amable en Springfield: revisiones, blanqueamiento, alineadores invisibles, implantes y urgencias el mismo día. Reserva en línea en 60 segundos.",
+  },
+  nav: { services: "Servicios", pricing: "Precios", team: "Equipo", faq: "Preguntas", contact: "Contacto", book: "Reservar cita" },
+  hero: {
+    badge: "Estudio dental moderno",
+    titleStart: "Odontología moderna para una sonrisa más sana y",
+    titleAccent: "más brillante",
+    subtitle:
+      "Revisiones, blanqueamiento, implantes y alineadores con diagnóstico 3D, trato amable y precios claros. Citas en la misma semana.",
+    primary: "Reservar cita",
+    secondary: "Preguntar al asistente IA",
+    rating: "de {count} reseñas de pacientes",
+    dragHint: "Arrastra para girar",
+    cards: ["Diagnóstico 3D", "Implantes", "Alineadores"],
+    features: ["Horarios flexibles", "Tratamiento suave", "Equipos modernos", "Especialistas con experiencia"],
+    highlights: ["Estética dental", "Implantes dentales", "Ortodoncia y alineadores"],
+  },
+  services: {
+    eyebrow: "Servicios",
+    title: "Todo lo que tu sonrisa necesita, en un solo lugar",
+    from: "Precio",
+    duration: "Duración",
+  },
+  why: {
+    eyebrow: "Por qué nos eligen",
+    title: "Pensado en cómo te sientes, no solo en tus dientes",
+    items: [
+      { title: "Sin facturas sorpresa", text: "Recibes un plan de tratamiento por escrito y el precio exacto antes de empezar." },
+      { title: "Suaves por defecto", text: "Gel anestésico, auriculares con cancelación de ruido y pausas cuando lo necesites." },
+      { title: "Tecnología moderna", text: "Radiografías digitales de baja dosis y escáner 3D en lugar de moldes." },
+      { title: "Tardes y sábados", text: "Horario temprano, por la tarde y los sábados para agendas ocupadas." },
+    ],
+  },
+  pricing: {
+    eyebrow: "Precios transparentes",
+    title: "Precios claros. Sin adivinanzas.",
+    note: "Aceptamos la mayoría de seguros PPO. Pagos mensuales sin intereses para tratamientos de más de $1,000.",
+  },
+  team: {
+    eyebrow: "Nuestro equipo",
+    title: "Dentistas con experiencia que se toman el tiempo de explicar",
+    years: "{years} años de práctica",
+  },
+  testimonials: {
+    eyebrow: "Historias de pacientes",
+    title: "Lo que dicen nuestros pacientes",
+    items: [
+      { name: "Megan R.", text: "Siempre cancelaba mis citas con el dentista. Aquí me explicaron cada paso y me sentí tranquila. Reservar tomó un minuto." },
+      { name: "Daniel K.", text: "Me rompí un diente un sábado por la mañana y me atendieron el mismo día. El precio fue exactamente el acordado." },
+      { name: "Sofia L.", text: "Mi tratamiento con alineadores duró 9 meses y la vista previa 3D fue exacta. La mejor decisión del año." },
+    ],
+  },
+  insurance: { title: "Trabajamos con la mayoría de seguros PPO" },
+  faq: {
+    eyebrow: "Preguntas",
+    title: "Preguntas frecuentes",
+    askAi: "¿Otra pregunta? Nuestro asistente con IA responde 24/7 con la información de la clínica.",
+    items: [
+      { q: "¿Aceptan mi seguro?", a: "Aceptamos la mayoría de planes PPO, como Delta Dental, Cigna, Aetna, MetLife y Guardian. Revisamos tu cobertura antes de la visita." },
+      { q: "¿Qué tan pronto puedo tener una cita?", a: "Normalmente en la misma semana. Para urgencias ofrecemos citas el mismo día entre semana si llamas antes de las 11:00." },
+      { q: "¿El blanqueamiento duele?", a: "La mayoría no siente nada o solo una leve sensibilidad por un día. Usamos un gel desensibilizante antes y después." },
+      { q: "¿Puedo pagar a meses?", a: "Sí. Los tratamientos de más de $1,000 se pueden dividir en pagos mensuales sin intereses hasta 12 meses." },
+    ],
+  },
+  contact: {
+    eyebrow: "Reservar cita",
+    title: "Solicita una cita",
+    subtitle: "Envía tu solicitud y te llamaremos en horario laboral para confirmar la hora.",
+    name: "Nombre completo",
+    phone: "Teléfono",
+    email: "Correo electrónico",
+    service: "Servicio",
+    servicePlaceholder: "Elige un servicio",
+    time: "Horario preferido",
+    timePlaceholder: "p. ej. martes por la mañana",
+    message: "¿Algo que debamos saber?",
+    messagePlaceholder: "Cuéntanos si tienes dolor, ansiedad o qué te gustaría mejorar",
+    submit: "Enviar solicitud",
+    sending: "Enviando…",
+    successTitle: "¡Gracias! Recibimos tu solicitud.",
+    successText: "Te llamaremos en horario laboral para confirmar tu cita.",
+    urgentText: "Parece urgente: si tienes dolor, llámanos también al {phone}.",
+    error: "Algo salió mal. Llámanos al {phone}.",
+    privacy: "Sitio de demostración de una clínica ficticia. No ingreses información médica real.",
+    hours: "Horario",
+    visit: "Visítanos",
+  },
+  chat: {
+    title: "Asistente Northvale",
+    subtitle: "Respuestas en segundos, 24/7",
+    greeting: "¡Hola! Soy el asistente de Northvale. Pregúntame por servicios, precios, seguros o cómo reservar una cita.",
+    placeholder: "Escribe tu pregunta…",
+    send: "Enviar",
+    sources: "Fuentes",
+    quick: ["¿Cuánto cuesta el blanqueamiento?", "¿Aceptan Delta Dental?", "Me duele una muela", "Reservar una revisión"],
+    error: "Lo siento, no puedo responder ahora. Llámanos al {phone}.",
+    open: "Chatea con nosotros",
+    close: "Cerrar chat",
+    leadSaved: "Solicitud enviada a recepción ✓",
+    demo: "Demo con IA · no compartas datos médicos reales",
+  },
+  footer: {
+    rights: "Todos los derechos reservados.",
+    demo: "Proyecto de demostración para una clínica ficticia. Hecho con Next.js, TypeScript, PostgreSQL e IA.",
+    admin: "Demo del panel",
+  },
+};
+
+export default es;
