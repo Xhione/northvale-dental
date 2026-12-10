@@ -52,3 +52,6 @@ next-env.d.ts
 # Local tool settings
 /.claude/
 
+
+# Personal files that must never be committed
+*recovery-codes*
