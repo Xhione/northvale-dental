@@ -1,5 +1,7 @@
 # Northvale Dental Studio: website + AI front desk
 
+**Live demo:** https://northvale-dental-beta.vercel.app · admin panel: [/admin](https://northvale-dental-beta.vercel.app/admin/login) (button "Try the live demo")
+
 > Demo project for a fictional clinic. Names, prices, reviews and doctors are made up. Photos: Unsplash.
 
 A modern clinic website that turns visitors into booked patients:
