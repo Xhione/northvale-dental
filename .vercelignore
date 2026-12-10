@@ -1,0 +1,10 @@
+# Never upload local secrets or the local database when deploying from this computer
+.env
+.env.*
+!.env.example
+.data
+.claude
+node_modules
+.next
+src/generated
+*.tsbuildinfo

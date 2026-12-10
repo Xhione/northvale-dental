@@ -45,8 +45,6 @@ async function main() {
   // Website content (services, prices, doctors) the clinic edits in the admin panel. Kept if already edited.
   if ((await db.service.count()) === 0) await writeDefaultContent(db);
 
-  if (process.argv.includes("--demo-analytics")) await seedDemoAnalytics();
-
   // Example requests so the admin panel is not empty.
   if ((await db.lead.count()) === 0) {
     const hoursAgo = (h: number) => new Date(Date.now() - h * 3_600_000);
@@ -60,6 +58,8 @@ async function main() {
       ],
     });
   }
+
+  if (process.argv.includes("--demo-analytics")) await seedDemoAnalytics();
 
   console.log(`Seed done: admin ${adminEmail}, demo account, handbook with ${chunks.length} passages.`);
 }
