@@ -52,5 +52,3 @@ next-env.d.ts
 # Local tool settings
 /.claude/
 
-# 3D model from CGTrader: kept out of the public repo until its license allows sharing the file
-/public/models/tooth.glb
