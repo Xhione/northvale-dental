@@ -51,7 +51,7 @@ cp .env.example .env          # then fill AUTH_SECRET and ADMIN_PASSWORD
 npm run db:local              # starts a local PostgreSQL on port 5433 (keep this terminal open)
 npx prisma migrate deploy     # creates the tables
 npm run db:seed               # admin user, demo user, clinic handbook, website content, sample requests
-npm run db:seed -- --demo-analytics   # optional: sample requests, AI chats and 60 days of visits
+npm run db:seed -- --demo-analytics   # optional: sample requests, AI chats and 180 days of visits
 npm run dev                   # http://localhost:3000
 ```
 
@@ -86,6 +86,6 @@ npm run lint
 3. Import the repository in Vercel, add the variables from `.env.example` (`AUTH_SECRET`, `GEMINI_API_KEY`, `NEXT_PUBLIC_SITE_URL`, `CRON_SECRET`, …) and deploy.
 4. `vercel.json` adds a nightly cron that restores the original demo content (only when `DEMO_MODE="true"`), since demo visitors can edit prices.
 
-Demo data: with `--demo-analytics` the admin panel gets sample requests, AI chats and 60 days of visits. With `DEMO_MODE=true` they are rewritten on every deploy and every night by the cron job, so the public demo always shows fresh data. Everything on the demo is fictional.
+Demo data: with `--demo-analytics` the admin panel gets sample requests, AI chats and 180 days of visits. With `DEMO_MODE=true` they are rewritten on every deploy and every night by the cron job, so the public demo always shows fresh data. Everything on the demo is fictional.
 
 Note: the rate limiter is in memory (per server instance). For high traffic, switch it to Redis / Upstash.

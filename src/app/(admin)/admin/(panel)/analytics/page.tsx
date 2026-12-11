@@ -118,10 +118,13 @@ async function Dashboard({ searchParams }: { searchParams: Promise<Record<string
             <table className="w-full text-left text-sm">
               <thead className="bg-slate-50 text-ink-soft">
                 <tr>
-                  <th className="px-5 py-2.5 font-medium">Source</th>
-                  <th className="px-5 py-2.5 text-right font-medium">Visitors</th>
-                  <th className="px-5 py-2.5 text-right font-medium">Requests</th>
-                  <th className="px-5 py-2.5 text-right font-medium">Conversion</th>
+                  <th className="px-3 py-2.5 first:pl-5 last:pr-5 sm:px-5 font-medium">Source</th>
+                  <th className="px-3 py-2.5 first:pl-5 last:pr-5 sm:px-5 text-right font-medium">Visitors</th>
+                  <th className="px-3 py-2.5 first:pl-5 last:pr-5 sm:px-5 text-right font-medium">Requests</th>
+                  <th className="px-3 py-2.5 first:pl-5 last:pr-5 sm:px-5 text-right font-medium">
+                    <span className="sm:hidden">Conv.</span>
+                    <span className="hidden sm:inline">Conversion</span>
+                  </th>
                 </tr>
               </thead>
               <tbody>
@@ -132,10 +135,10 @@ async function Dashboard({ searchParams }: { searchParams: Promise<Record<string
                 )}
                 {a.sources.slice(0, 8).map((s) => (
                   <tr key={s.key} className="border-t border-line">
-                    <td className="px-5 py-2.5 font-medium capitalize">{s.key}</td>
-                    <td className="px-5 py-2.5 text-right tabular-nums">{s.visitors}</td>
-                    <td className="px-5 py-2.5 text-right tabular-nums">{s.requests}</td>
-                    <td className="px-5 py-2.5 text-right tabular-nums">{s.visitors ? pct(s.requests / s.visitors) : "—"}</td>
+                    <td className="px-3 py-2.5 first:pl-5 last:pr-5 sm:px-5 font-medium capitalize">{s.key}</td>
+                    <td className="px-3 py-2.5 first:pl-5 last:pr-5 sm:px-5 text-right tabular-nums">{s.visitors}</td>
+                    <td className="px-3 py-2.5 first:pl-5 last:pr-5 sm:px-5 text-right tabular-nums">{s.requests}</td>
+                    <td className="px-3 py-2.5 first:pl-5 last:pr-5 sm:px-5 text-right tabular-nums">{s.visitors ? pct(s.requests / s.visitors) : "—"}</td>
                   </tr>
                 ))}
               </tbody>

@@ -50,7 +50,7 @@ async function DocList() {
             <div className="min-w-0 flex-1">
               <p className="truncate font-semibold">{d.title}</p>
               <p className="mt-0.5 text-xs text-ink-soft">
-                {d.kind.toUpperCase()} · {d._count.chunks} passages · {(d.sizeBytes / 1024).toFixed(1)} KB · {timeAgo(d.createdAt)}
+                {d.kind.toUpperCase()} · {d._count.chunks} {d._count.chunks === 1 ? "passage" : "passages"} · {(d.sizeBytes / 1024).toFixed(1)} KB · {timeAgo(d.createdAt)}
               </p>
               <p className="mt-1.5 line-clamp-1 text-sm text-ink-soft">{d.chunks.map((c) => c.heading).filter(Boolean).join(" · ")}</p>
             </div>

@@ -6,6 +6,10 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com" }],
   },
+  experimental: {
+    // One styled 404 for addresses that match no page (the site and the admin have separate root layouts).
+    globalNotFound: true,
+  },
   serverExternalPackages: ["pg", "@prisma/adapter-pg"],
   turbopack: {
     rules: {

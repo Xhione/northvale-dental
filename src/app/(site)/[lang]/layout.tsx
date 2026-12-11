@@ -24,6 +24,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
     description: t.meta.description,
     alternates: { canonical: `/${lang}`, languages: { en: "/en", es: "/es" } },
     openGraph: { title: t.meta.title, description: t.meta.description, type: "website", locale: lang === "es" ? "es_US" : "en_US" },
+    twitter: { card: "summary_large_image" },
     robots: { index: true, follow: true },
   };
 }

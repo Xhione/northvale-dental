@@ -46,11 +46,11 @@ async function main() {
   // Website content (services, prices, doctors) the clinic edits in the admin panel. Kept if already edited.
   if ((await db.service.count()) === 0) await writeDefaultContent(db);
 
-  // Sample requests, AI chats and 60 days of visits. In the public demo (DEMO_MODE=true) they are
+  // Sample requests, AI chats and 180 days of visits. In the public demo (DEMO_MODE=true) they are
   // rewritten on every deploy and every night; otherwise only written into an empty database.
   if (process.argv.includes("--demo-analytics") && (process.env.DEMO_MODE === "true" || (await db.lead.count()) === 0)) {
     const r = await resetDemoData(db);
-    console.log(`Demo data: ${r.events} events, ${r.requests} requests over 60 days.`);
+    console.log(`Demo data: ${r.events} events, ${r.requests} requests over 180 days.`);
   }
 
   console.log(`Seed done: admin ${adminEmail}, demo account, handbook with ${chunks.length} passages.`);

@@ -1,4 +1,4 @@
-// Sample requests, AI chats and 60 days of visits for the public demo.
+// Sample requests, AI chats and 180 days of visits for the public demo.
 // Used by the seed script and by the nightly reset, so the demo never runs out of
 // fresh data and the "vs previous period" numbers stay realistic.
 // No "@/..." imports here: the seed script imports this file directly.
@@ -108,11 +108,12 @@ export async function resetDemoData(db: PrismaClient) {
   const leads: object[] = [];
   const services = Object.keys(requestsByService);
 
-  // 60 days, so the "vs previous 30 days" comparison has real numbers. Traffic grows slowly.
-  for (let day = 59; day >= 0; day--) {
+  // 180 days, so every range (up to "last 90 days vs the 90 before") has real numbers. Traffic grows slowly.
+  const DAYS = 180;
+  for (let day = DAYS - 1; day >= 0; day--) {
     const date = new Date(now - day * DAY);
     const weekend = [0, 6].includes(date.getDay());
-    const visitors = Math.round((weekend ? 32 : 55) * (0.85 + (59 - day) / 240) * (0.85 + rand() * 0.3));
+    const visitors = Math.round((weekend ? 32 : 55) * (0.7 + (DAYS - 1 - day) / 400) * (0.85 + rand() * 0.3));
     for (let v = 0; v < visitors; v++) {
       const at = new Date(date);
       at.setHours(7 + Math.floor(rand() * 15), Math.floor(rand() * 60));
@@ -163,7 +164,8 @@ export async function resetDemoData(db: PrismaClient) {
   await db.lead.deleteMany();
   await db.conversation.deleteMany();
   await db.analyticsEvent.deleteMany();
-  await db.analyticsEvent.createMany({ data: events });
+  // In batches: one insert with ~20k rows would pass Postgres' limit of 65,535 query parameters.
+  for (let i = 0; i < events.length; i += 5000) await db.analyticsEvent.createMany({ data: events.slice(i, i + 5000) });
   await db.lead.createMany({ data: leads as never });
 
   for (const { lead, chat } of recentRequests(now)) {
